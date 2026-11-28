@@ -39,7 +39,7 @@
     pentagram: S(`<circle cx="12" cy="12" r="9.4"/><path d="M12 21.3 6.53 4.48 20.85 14.87H3.16L17.47 4.48z"/>`, 'stroke-width="1.5"'),
     question: S(`<path d="M9 9a3 3 0 1 1 4.4 2.6c-.9.5-1.4 1.2-1.4 2.2v.7"/><path d="M12 18h.01"/>`),
     /* Letra K/G/Q do Kosthenic (início de palavra) */
-    glyph: S(`<path d="M5 6.5c4 3 10 3 14 0M7 18c2-4.5 3.5-8 9-10.5"/>`)
+    glyph: S(`<path d="M5 5.5Q12.5 8.5 18.5 19M5.5 19Q10 8.5 19 5.5"/>`, 'stroke-width="2"')
   };
 
   /* Algarismos Kosthenic (sistema trinário) */
