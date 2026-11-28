@@ -41,7 +41,7 @@ html, body {
 }
 button { font: inherit; color: inherit; }
 
-.app { height: 100vh; display: flex; flex-direction: column; }
+.app { height: 100%; display: flex; flex-direction: column; }
 
 /* ===================== Barra superior / minimapa ===================== */
 .topbar {
@@ -95,7 +95,8 @@ button { font: inherit; color: inherit; }
 }
 .scroller::-webkit-scrollbar { height: 8px; }
 .scroller::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 4px; }
-.track { position: relative; height: 100%; }
+/* A linha fica no centro vertical da página inteira (descontando a barra do topo). */
+.track { position: relative; height: 100%; --line-y: calc(50% - var(--topbar-h) / 2); }
 
 /* ===================== Régua (décadas + influência) ===================== */
 .ruler { position: absolute; left: 0; right: 0; top: 0; height: 40px; }
@@ -135,7 +136,7 @@ button { font: inherit; color: inherit; }
 /* ===================== Linha ===================== */
 .lines { position: absolute; inset: 0; pointer-events: none; }
 .seg {
-  position: absolute; top: 50%; height: 3px; transform: translateY(-50%);
+  position: absolute; top: var(--line-y); height: 3px; transform: translateY(-50%);
   background: var(--c); border-radius: 2px;
 }
 .seg.pre {
@@ -149,11 +150,11 @@ button { font: inherit; color: inherit; }
   box-shadow: none;
 }
 .decade-tick {
-  position: absolute; top: 50%; width: 1px; height: 9px; transform: translate(-50%, -50%);
+  position: absolute; top: var(--line-y); width: 1px; height: 9px; transform: translate(-50%, -50%);
   background: var(--ink-faint);
 }
 .break {
-  position: absolute; top: 50%; width: 22px; height: 24px; transform: translate(-50%, -50%);
+  position: absolute; top: var(--line-y); width: 22px; height: 24px; transform: translate(-50%, -50%);
   color: var(--ink-soft);
 }
 .break::before { content: ""; position: absolute; inset: 9px 3px; background: var(--bg); }
@@ -169,7 +170,7 @@ button { font: inherit; color: inherit; }
 .ev { position: absolute; top: 0; bottom: 0; width: 0; }
 
 .marker {
-  position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%);
+  position: absolute; top: var(--line-y); left: 0; transform: translate(-50%, -50%);
   border-radius: 50%; padding: 0; cursor: pointer; z-index: 2;
 }
 .marker.small {
@@ -193,8 +194,8 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(var(--c-soft), transparent);
   opacity: .7;
 }
-.ev.top .connector { bottom: 50%; height: var(--label-off); background: linear-gradient(0deg, var(--c), transparent); }
-.ev.bottom .connector { top: 50%; height: var(--label-off); background: linear-gradient(180deg, var(--c), transparent); }
+.ev.top .connector { bottom: calc(100% - var(--line-y)); height: var(--label-off); background: linear-gradient(0deg, var(--c), transparent); }
+.ev.bottom .connector { top: var(--line-y); height: var(--label-off); background: linear-gradient(180deg, var(--c), transparent); }
 
 .label {
   position: absolute; left: 0; transform: translateX(-50%);
@@ -202,8 +203,8 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   text-align: center; background: none; border: 0; padding: 0; cursor: pointer;
 }
-.ev.top .label { bottom: calc(50% + var(--label-off)); justify-content: flex-end; }
-.ev.bottom .label { top: calc(50% + var(--label-off)); justify-content: flex-start; }
+.ev.top .label { bottom: calc(100% - var(--line-y) + var(--label-off)); justify-content: flex-end; }
+.ev.bottom .label { top: calc(var(--line-y) + var(--label-off)); justify-content: flex-start; }
 
 .label .title {
   font-size: 13.5px; line-height: 1.22; font-weight: 600; color: var(--ink);
@@ -240,11 +241,11 @@ button { font: inherit; color: inherit; }
   border-radius: 8px; padding: 14px 16px 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
   overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ink-faint) transparent;
-  max-height: calc(50% - var(--label-off) - var(--label-h) - 22px);
+  
   animation: panel-in .22s ease-out;
 }
-.panel.top { bottom: calc(50% + var(--label-off) + var(--label-h) + 6px); transform-origin: bottom center; }
-.panel.bottom { top: calc(50% + var(--label-off) + var(--label-h) + 6px); transform-origin: top center; }
+.panel.top { bottom: calc(100% - var(--line-y) + var(--label-off) + var(--label-h) + 6px); max-height: calc(var(--line-y) - var(--label-off) - var(--label-h) - 14px); transform-origin: bottom center; }
+.panel.bottom { top: calc(var(--line-y) + var(--label-off) + var(--label-h) + 6px); max-height: calc(100% - var(--line-y) - var(--label-off) - var(--label-h) - 16px); transform-origin: top center; }
 @keyframes panel-in { from { opacity: 0; transform: scaleY(.85); } to { opacity: 1; transform: none; } }
 
 .panel h3 { margin: 0 26px 2px 0; font-size: 17px; line-height: 1.25; font-weight: 700; }
