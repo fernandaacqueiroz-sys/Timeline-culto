@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linha do Tempo — Culto de Kosta</title>
+  <meta name="description" content="Linha do tempo interativa da religião de Kosta e do culto M.E.O.U.H.C.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Tema: ?tema=escuro | ?tema=claro trava o tema; senão segue o sistema
+       (com o escuro como padrão). ?fundo=transparente remove o fundo. */
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var t = (p.get("tema") || "").toLowerCase();
+      var root = document.documentElement;
+      if (t === "claro" || t === "light") root.dataset.theme = "light";
+      else if (t === "escuro" || t === "dark") root.dataset.theme = "dark";
+      else {
+        root.dataset.themeAuto = "1";
+        var mq = window.matchMedia && matchMedia("(prefers-color-scheme: light)");
+        root.dataset.theme = mq && mq.matches ? "light" : "dark";
+        if (mq && mq.addEventListener) mq.addEventListener("change", function (e) {
+          root.dataset.theme = e.matches ? "light" : "dark";
+        });
+      }
+      if ((p.get("fundo") || "").toLowerCase().indexOf("transp") === 0) root.dataset.bg = "transparent";
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <nav class="topbar" aria-label="Navegação da linha do tempo">
+      <button class="nav-btn" id="prev" aria-label="Voltar no tempo">&#9664;</button>
+      <div class="minimap" id="minimap" role="slider" aria-label="Minimapa das eras" tabindex="0">
+        <div class="mm-segments" id="mm-segments"></div>
+        <div class="mm-window" id="mm-window"></div>
+      </div>
+      <button class="nav-btn" id="next" aria-label="Avançar no tempo">&#9654;</button>
+    </nav>
+
+    <div class="scroller" id="scroller" tabindex="0" aria-label="Linha do tempo">
+      <div class="track" id="track">
+        <div class="ruler" id="ruler"></div>
+        <div class="lines" id="lines"></div>
+        <div class="events" id="events"></div>
+        <aside class="panel" id="panel" role="dialog" aria-modal="false" hidden></aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/timeline.js"></script>
+</body>
+</html>
