@@ -337,7 +337,7 @@ window.TIMELINE = {
       wiki: ""
     },
     {
-      t: 1981.2, date: "1980 – 1981", size: "big", icon: "flame", anim: ["glitch"],
+      t: 1981.2, date: "1980 – 1981", size: "big", icon: "pentagram", anim: ["glitch"],
       title: "Satanic Panic",
       cat: "Contexto histórico", period: "Disseminação e radicalização (1975–1985)",
       people: "Paul Keaton (liaison Vaughn-Bouchard), Richard Gilmour",

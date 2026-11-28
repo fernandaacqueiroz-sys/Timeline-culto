@@ -36,6 +36,7 @@
     crown: S(`<path d="M4 18.5h16M4.5 16 3.5 7.5l4.8 3.5L12 5l3.7 6 4.8-3.5-1 8.5z"/>`),
     dagger: S(`<path d="M12 2.5 13.6 6v8.5h-3.2V6z"/><path d="M8 14.5h8M12 14.5v4"/><circle cx="12" cy="20" r="1.4"/>`),
     gavel: S(`<path d="m13.5 4.5 6 6M11 7l6 6M12.2 5.8l4.9 4.9-2.4 2.4-4.9-4.9zM12.6 11.4 5 19"/><path d="M14 20.5h7"/>`),
+    pentagram: S(`<circle cx="12" cy="12" r="9.4"/><path d="M12 21.3 6.53 4.48 20.85 14.87H3.16L17.47 4.48z"/>`, 'stroke-width="1.5"'),
     question: S(`<path d="M9 9a3 3 0 1 1 4.4 2.6c-.9.5-1.4 1.2-1.4 2.2v.7"/><path d="M12 18h.01"/>`),
     /* Letra K/G/Q do Kosthenic (início de palavra) */
     glyph: S(`<path d="M5 6.5c4 3 10 3 14 0M7 18c2-4.5 3.5-8 9-10.5"/>`)
