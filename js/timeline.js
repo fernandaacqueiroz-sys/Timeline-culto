@@ -125,16 +125,26 @@
     lb.style.left = ((grp[0].x + grp[grp.length - 1].x) / 2) + "px";
     rulerEl.appendChild(lb);
   });
-  const cap = el("div", "infl-caption", "família mais influente →");
-  cap.style.left = (yearX(1890) - 10) + "px";
+  const cap = el("div", "infl-caption", "família mais influente na década →");
+  cap.style.left = (yearX(1895) - 18) + "px";
+  cap.style.top = "26px";
   rulerEl.appendChild(cap);
+
+  /* Legenda da influência familiar (início da linha) */
+  const legend = el("div", "legend",
+    `<strong>Família mais influente</strong>
+     <p>Os círculos com letras no topo indicam qual família mais exercia poder no culto em cada década.</p>
+     <ul>${Object.entries(D.families).map(([k, f]) =>
+       `<li><span class="chip" style="--fam:${f.color}">${k}</span>${f.name}</li>`).join("")}</ul>`);
+  track.appendChild(legend);
   Object.entries(D.influence).forEach(([dec, fams]) => {
     const d = +dec;
     const wrap = el("div", "infl");
     wrap.style.left = yearX(d + 5) + "px";
     fams.forEach((f) => {
       const c = el("span", "chip", f);
-      c.title = `${d}s — ${D.families[f].name}`;
+      c.style.setProperty("--fam", D.families[f].color);
+      c.title = `Anos ${d}: família mais influente — ${D.families[f].name}`;
       wrap.appendChild(c);
     });
     wrap.style.top = "22px";

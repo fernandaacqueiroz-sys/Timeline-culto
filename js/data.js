@@ -41,12 +41,13 @@ window.TIMELINE = {
   cultColor: "#879C97",
 
   /* Família mais influente por década (gráfico "Influência familiar"). */
+  /* Cores iguais às do gráfico "Influência familiar por década". */
   families: {
-    B:  { name: "Behring" },
-    W:  { name: "Weston" },
-    G:  { name: "Gilmour" },
-    VB: { name: "Vaughn-Bouchard" },
-    F:  { name: "Fowler" }
+    VB: { name: "Vaughn-Bouchard", color: "#2B57D7" },
+    G:  { name: "Gilmour",         color: "#4A94F6" },
+    W:  { name: "Weston",          color: "#8C56D0" },
+    F:  { name: "Fowler",          color: "#E45B8B" },
+    B:  { name: "Behring",         color: "#E56E31" }
   },
   influence: {
     1890: ["B"], 1900: ["B"], 1910: ["W", "G"], 1920: ["W"],
@@ -60,7 +61,7 @@ window.TIMELINE = {
     /* HISTÓRIA DA RELIGIÃO (linha pontilhada)                             */
     /* ------------------------------------------------------------------ */
     {
-      pre: 0, date: "Pré-história", size: "big", icon: "wolf", anim: ["glow"],
+      pre: 0, date: "Pré-história", size: "big", icon: "wolf",
       title: "Os primeiros lobisomens",
       cat: "Religião · Transformação", period: "Origem da religião",
       people: "Primeiras tribos sedentárias; Kosta",
@@ -244,7 +245,7 @@ window.TIMELINE = {
       wiki: ""
     },
     {
-      t: 1950, date: "1950", size: "small", badges: ["cult"],
+      t: 1950, date: "1950", size: "big", icon: "cult", anim: ["pulse"],
       title: "Nasce o M.E.O.U.H.C.",
       cat: "Institucional · Religião", period: "Fase de sistematização (1940–1955)",
       people: "Famílias Weston, Gilmour e Vaughn-Bouchard",
@@ -412,7 +413,7 @@ window.TIMELINE = {
       wiki: ""
     },
     {
-      t: 1997.6, date: "1997", size: "big", icon: "vessel", anim: ["glow"],
+      t: 1997.6, date: "1997", size: "big", icon: "vessel",
       title: "Criação do dogma do receptáculo",
       cat: "Religião", period: "Fase de testes (1995–2002)",
       people: "Famílias e Conselho Esotérico; Marc Vaughn-Bouchard",
@@ -436,7 +437,7 @@ window.TIMELINE = {
       wiki: ""
     },
     {
-      t: 2002.52, date: "7 de julho de 2002", size: "small", badges: ["baby"], anim: ["glow"],
+      t: 2002.52, date: "7 de julho de 2002", size: "small", badges: ["baby"],
       title: "Nascem Vincent e Ronard",
       cat: "Famílias", period: "Fase de testes (1995–2002)",
       people: "Vincent e Ronard (Ronnie) Vaughn-Bouchard; Marc e Isabelle",
