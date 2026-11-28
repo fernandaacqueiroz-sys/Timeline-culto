@@ -350,6 +350,9 @@
 
   /* ---------------- Início ---------------- */
   const startYear = new URLSearchParams(location.search).get("ano");
-  if (startYear) scroller.scrollLeft = yearX(+startYear) - scroller.clientWidth / 3;
+  // Sem ?ano=, a página abre na fundação do culto (1890); a pré-história fica à esquerda.
+  scroller.scrollLeft = startYear
+    ? yearX(+startYear) - scroller.clientWidth / 3
+    : x1890 - Math.min(160, scroller.clientWidth * 0.18);
   updateMinimap();
 })();
