@@ -182,7 +182,7 @@ button { font: inherit; color: inherit; }
   border: 3px solid var(--c); color: var(--ink);
   display: grid; place-items: center;
 }
-.marker.big .icon { width: 24px; height: 24px; display: grid; place-items: center; }
+.marker.big .icon { width: 32px; height: 32px; display: grid; place-items: center; }
 .marker.big .icon svg, .marker.big .icon .mask-icon { width: 24px; height: 24px; }
 .marker.big .icon svg.blood { width: 30px; height: 30px; }
 .marker.big .icon .mask-cult { width: 30px; height: 30px; }
@@ -290,7 +290,7 @@ button { font: inherit; color: inherit; }
   93% { transform: translate(-.5px, 0) skewX(4deg); filter: none; }
   95% { transform: translate(1px, .5px); filter: drop-shadow(1px 0 0 #e0303a); }
 }
-.anim-drip .bm-disc { animation: blood-pulse 2.4s ease-in-out infinite; transform-origin: 12px 9.5px; }
+.anim-drip .bm-disc { animation: blood-pulse 2.4s ease-in-out infinite; transform-origin: 12px 12px; }
 @keyframes blood-pulse {
   0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
   50% { transform: scale(1.08); filter: drop-shadow(0 0 3px #ff2a35); }

@@ -16,11 +16,11 @@
     fullmoon: S(`<circle cx="12" cy="12" r="7.5"/><circle cx="9.5" cy="10" r="1.2" stroke-width="1.1"/><circle cx="14.2" cy="14" r="1.6" stroke-width="1.1"/><circle cx="14.5" cy="8.8" r=".7" stroke-width="1"/>`),
     bloodmoon:
       `<svg viewBox="0 0 24 24" class="blood" stroke-linecap="round">
-         <circle class="bm-disc" cx="12" cy="9.5" r="6.5" fill="#B3121B" stroke="#E0303A" stroke-width="1"/>
-         <circle cx="10" cy="8" r="1.1" fill="#7A0A10"/><circle cx="14" cy="11" r="1.4" fill="#7A0A10"/>
-         <path class="drop d1" d="M9.3 15.2c0 0-1.1 1.6-1.1 2.3a1.1 1.1 0 0 0 2.2 0c0-.7-1.1-2.3-1.1-2.3z" fill="#D21B26"/>
-         <path class="drop d2" d="M13.2 15.8c0 0-1 1.4-1 2a1 1 0 0 0 2 0c0-.6-1-2-1-2z" fill="#D21B26"/>
-         <path class="drop d3" d="M15.6 14.4c0 0-.8 1.2-.8 1.7a.8.8 0 0 0 1.6 0c0-.5-.8-1.7-.8-1.7z" fill="#D21B26"/>
+         <circle class="bm-disc" cx="12" cy="12" r="6.5" fill="#B3121B" stroke="#E0303A" stroke-width="1"/>
+         <circle cx="10" cy="10.5" r="1.1" fill="#7A0A10"/><circle cx="14" cy="13.5" r="1.4" fill="#7A0A10"/>
+         <path class="drop d1" d="M9.6 18.4c0 0-.9 1.3-.9 1.9a.9.9 0 0 0 1.8 0c0-.6-.9-1.9-.9-1.9z" fill="#D21B26"/>
+         <path class="drop d2" d="M12.8 18.7c0 0-.8 1.1-.8 1.6a.8.8 0 0 0 1.6 0c0-.5-.8-1.6-.8-1.6z" fill="#D21B26"/>
+         <path class="drop d3" d="M15.2 17.6c0 0-.7 1-.7 1.4a.7.7 0 0 0 1.4 0c0-.4-.7-1.4-.7-1.4z" fill="#D21B26"/>
        </svg>`,
     cross: S(`<path d="M12 3v18M7 8h10"/>`),
     baby: S(`<circle cx="12" cy="8" r="4"/><path d="M10.5 7.6h.01M13.5 7.6h.01M10.8 9.6c.7.5 1.7.5 2.4 0"/><path d="M6.5 20c.6-3.6 2.8-5.6 5.5-5.6s4.9 2 5.5 5.6"/><path d="M12 4c.6-.9 1.6-1 2-.6"/>`),
