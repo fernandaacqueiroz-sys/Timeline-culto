@@ -10,7 +10,7 @@
   --mix: white;             /* clareia as cores das eras para textos */
   --mix-amt: 52%;
   --cult: #879C97;
-  --outline: rgba(255, 255, 255, .22); /* contorno claro (só no modo escuro) */
+  --outline: transparent; /* cor do contorno fino: definida por era em data.js */
 
   --topbar-h: 52px;
   --label-off: 26px;        /* distância da linha até o rótulo */
@@ -31,6 +31,8 @@
   --mix-amt: 82%;
 }
 :root[data-bg="transparent"] { --bg: transparent; }
+/* No modo claro as cores escuras já contrastam: sem contorno. */
+:root[data-theme="light"] .seg, :root[data-theme="light"] .ev, :root[data-theme="light"] .mm-seg { --outline: transparent !important; }
 
 * { box-sizing: border-box; }
 html, body {

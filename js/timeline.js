@@ -75,11 +75,12 @@
   track.style.width = trackW + "px";
 
   /* ---------------- Linha ---------------- */
-  const addSeg = (x0, x1, cls, color) => {
+  const addSeg = (x0, x1, cls, color, outline) => {
     const s = el("div", "seg " + (cls || ""));
     s.style.left = x0 + "px";
     s.style.width = Math.max(0, x1 - x0) + "px";
     if (color) s.style.setProperty("--c", color);
+    if (outline) s.style.setProperty("--outline", outline);
     linesEl.appendChild(s);
   };
   const x1890 = yearX(eras[0].start);
@@ -87,7 +88,7 @@
   eras.forEach((era, k) => {
     const x0 = yearX(era.start);
     const x1 = k < eras.length - 1 ? yearX(eras[k + 1].start) : lastX;
-    addSeg(x0, x1, "", era.color);
+    addSeg(x0, x1, "", era.color, era.outline);
     const name = el("div", "era-name", `${era.name}<small>${era.start}${k < eras.length - 1 ? "–" + eras[k + 1].start : "–hoje"}</small>`);
     name.style.left = (x0 + 14) + "px";
     name.style.setProperty("--txt", txtColor(era.color));
@@ -167,6 +168,7 @@
     const ev = el("div", `ev ${e.side} ${e.size}`);
     ev.style.left = e.x + "px";
     ev.style.setProperty("--c", c);
+    if (era) ev.style.setProperty("--outline", era.outline);
     ev.style.setProperty("--txt", era ? txtColor(era.color) : "var(--ink-soft)");
     e.color = c; e.txt = ev.style.getPropertyValue("--txt"); e.era = era;
 
@@ -303,13 +305,13 @@
   const mm = $("#minimap"), mmSegs = $("#mm-segments"), mmWin = $("#mm-window");
   const segs = [{ name: "Religião", x0: 0, x1: x1890, pre: true }]
     .concat(eras.map((era, k) => ({
-      name: era.name, color: era.color,
+      name: era.name, color: era.color, outline: era.outline,
       x0: yearX(era.start), x1: k < eras.length - 1 ? yearX(eras[k + 1].start) : trackW
     })));
   segs.forEach((s) => {
     const d = el("div", "mm-seg" + (s.pre ? " pre" : ""), `<span>${s.name}</span>`);
     d.style.width = ((s.x1 - s.x0) / trackW * 100) + "%";
-    if (s.color) { d.style.setProperty("--c", s.color); d.style.setProperty("--txt", txtColor(s.color)); }
+    if (s.color) { d.style.setProperty("--c", s.color); d.style.setProperty("--outline", s.outline); d.style.setProperty("--txt", txtColor(s.color)); }
     else d.style.setProperty("--txt", "var(--ink-soft)");
     d.title = s.name;
     mmSegs.appendChild(d);
