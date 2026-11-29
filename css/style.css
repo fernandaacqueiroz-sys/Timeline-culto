@@ -10,6 +10,7 @@
   --mix: white;             /* clareia as cores das eras para textos */
   --mix-amt: 52%;
   --cult: #879C97;
+  --outline: rgba(255, 255, 255, .22); /* contorno claro (só no modo escuro) */
 
   --topbar-h: 52px;
   --label-off: 26px;        /* distância da linha até o rótulo */
@@ -26,6 +27,7 @@
   --panel-bg: #fbfbfa;
   --panel-border: rgba(25, 25, 25, .14);
   --mix: black;
+  --outline: transparent;
   --mix-amt: 82%;
 }
 :root[data-bg="transparent"] { --bg: transparent; }
@@ -72,6 +74,7 @@ button { font: inherit; color: inherit; }
 .mm-seg::before {
   content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px;
   transform: translateY(-50%); background: var(--c); border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--outline);
 }
 .mm-seg.pre::before {
   background: repeating-linear-gradient(90deg, var(--ink-faint) 0 5px, transparent 5px 9px);
@@ -138,6 +141,7 @@ button { font: inherit; color: inherit; }
 .seg {
   position: absolute; top: var(--line-y); height: 3px; transform: translateY(-50%);
   background: var(--c); border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--outline);
 }
 .seg.pre {
   height: 2px; box-shadow: none;
@@ -175,11 +179,12 @@ button { font: inherit; color: inherit; }
 }
 .marker.small {
   width: 13px; height: 13px; background: var(--c); border: 2px solid var(--bg);
-  box-shadow: 0 0 0 1px var(--c);
+  box-shadow: 0 0 0 1px var(--c), 0 0 0 2px var(--outline);
 }
 .marker.big {
   width: 46px; height: 46px; background: var(--bg);
   border: 3px solid var(--c); color: var(--ink);
+  box-shadow: 0 0 0 1px var(--outline), inset 0 0 0 1px var(--outline);
   display: grid; place-items: center;
 }
 .marker.big .icon { width: 32px; height: 32px; display: grid; place-items: center; }
