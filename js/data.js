@@ -25,13 +25,13 @@
    ========================================================================= */
 
 window.TIMELINE = {
-  /* Eras do culto: cor principal e cor do contorno fino (modo escuro). */
+  /* Eras do culto e suas cores (linha e marcadores). */
   eras: [
-    { id: "founders",      name: "Founders",      start: 1890, color: "#834F41", outline: "#222A37" },
-    { id: "consolidators", name: "Consolidators", start: 1930, color: "#473146", outline: "#D0BFA1" },
-    { id: "builders",      name: "Builders",      start: 1955, color: "#60333A", outline: "#D0BFA1" },
-    { id: "orchestrators", name: "Orchestrators", start: 1985, color: "#222A37", outline: "#B39C70" },
-    { id: "stewards",      name: "Stewards",      start: 2010, color: "#33342C", outline: "#D2BA96" }
+    { id: "founders",      name: "Founders",      start: 1890, color: "#834F41" },
+    { id: "consolidators", name: "Consolidators", start: 1930, color: "#472F47" },
+    { id: "builders",      name: "Builders",      start: 1955, color: "#5F2E34" },
+    { id: "orchestrators", name: "Orchestrators", start: 1985, color: "#1F2839" },
+    { id: "stewards",      name: "Stewards",      start: 2010, color: "#3A3E2F" }
   ],
 
   /* Períodos anteriores ao culto (trecho pontilhado). */
