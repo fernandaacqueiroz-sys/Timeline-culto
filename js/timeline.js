@@ -115,7 +115,6 @@
   /* Marcas de década + régua */
   for (let y = 1880; y <= 2020; y += 10) {
     const x = yearX(y);
-    const tk = el("div", "decade-tick"); tk.style.left = x + "px"; linesEl.appendChild(tk);
     const lb = el("div", "tick-label", String(y)); lb.style.left = x + "px"; rulerEl.appendChild(lb);
   }
   D.prePeriods.forEach((name, g) => {

@@ -149,10 +149,6 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(90deg, var(--c), transparent);
   box-shadow: none;
 }
-.decade-tick {
-  position: absolute; top: var(--line-y); width: 1px; height: 9px; transform: translate(-50%, -50%);
-  background: var(--ink-faint);
-}
 .break {
   position: absolute; top: var(--line-y); width: 22px; height: 24px; transform: translate(-50%, -50%);
   color: var(--ink-soft);
