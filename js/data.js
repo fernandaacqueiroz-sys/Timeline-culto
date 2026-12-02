@@ -550,7 +550,7 @@ window.TIMELINE = {
       cat: "Ritual", period: "Preparações finais e execução (2019–2023)",
       people: "Ronnie Vaughn-Bouchard",
       summary: "O Conselho considera imatura a primeira lua cheia após o aniversário (1º de agosto) e marca o ritual para a lua cheia seguinte, para que mente e vínculo simbólico se estabilizem.",
-      wiki: ""
+      wiki: "https://app.notion.com/p/Hist-ria-do-Culto-2c44446fe88d803ebedfc2aeefadbb6b?source=copy_link#2de4446fe88d80829890d2734dd9990c"
     },
     {
       t: 2023.66, date: "30 de agosto de 2023", size: "big", icon: "fullmoon", anim: ["glow", "pulse", "mist"],
