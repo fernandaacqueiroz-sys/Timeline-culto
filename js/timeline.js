@@ -211,7 +211,6 @@
     e.node.classList.add("open");
     e.label.setAttribute("aria-expanded", "true");
 
-    const where = e.era ? `${e.era.name} · ${e.period}` : `Religião de Kosta · ${e.period}`;
     panel.className = "panel " + e.side;
     panel.style.setProperty("--c", e.color);
     panel.style.setProperty("--txt", e.txt);
@@ -219,16 +218,10 @@
       <button class="close" aria-label="Fechar">×</button>
       <h3>${e.title}</h3>
       <div class="p-date"><span>${e.date}</span>
-        ${hasYear(e) ? `<span class="p-kos">${kosthenic(Math.floor(e.t))}</span>` : ""}
         ${(e.badges || []).map((b) => `<span class="badge" title="${badgeName(b)}">${ICONS[b]}</span>`).join("")}
+        ${e.wiki ? `<a class="p-wiki" href="${e.wiki}" target="_blank" rel="noopener">Abrir na wiki →</a>` : ""}
       </div>
-      <dl class="p-meta">
-        <dt>Era</dt><dd>${where}</dd>
-        <dt>Categoria</dt><dd>${e.cat}</dd>
-        <dt>Envolvidos</dt><dd>${e.people}</dd>
-      </dl>
-      <p>${e.summary}</p>
-      ${e.wiki ? `<a class="p-wiki" href="${e.wiki}" target="_blank" rel="noopener">Abrir na wiki →</a>` : ""}`;
+      <p>${e.summary}</p>`;
     panel.hidden = false;
 
     const w = panel.offsetWidth;
